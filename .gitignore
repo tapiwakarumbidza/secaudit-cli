@@ -31,3 +31,6 @@ dist/
 
 # Local outputs
 reports/
+
+examples/*_audit.*
+!examples/sample_web_audit.*
