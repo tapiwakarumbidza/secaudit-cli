@@ -1,0 +1,44 @@
+{
+  "blocklist": [
+    "192.0.2.77",
+    "192.0.2.78",
+    "198.51.100.45"
+  ],
+  "entries_analyzed": 22,
+  "findings": [
+    {
+      "category": "brute_force",
+      "description": "More than 10 HTTP 401/403 responses from this IP occurred within 300 seconds.",
+      "evidence": "11 authentication failures in the detection window",
+      "ip": "198.51.100.45",
+      "mitre_technique": "T1110",
+      "severity": "high",
+      "title": "Authentication failure spike"
+    },
+    {
+      "category": "sql_injection",
+      "description": "A request contains a common SQL injection indicator.",
+      "evidence": "GET /search?q=%27%20UNION%20SELECT%20username,password%20FROM%20users; user-agent=Mozilla/5.0",
+      "ip": "192.0.2.77",
+      "mitre_technique": "T1190",
+      "severity": "high",
+      "title": "SQL injection pattern detected"
+    },
+    {
+      "category": "path_traversal",
+      "description": "A request attempts to traverse directories or access /etc/passwd.",
+      "evidence": "GET /download?file=../../../../etc/passwd",
+      "ip": "192.0.2.78",
+      "mitre_technique": "T1190",
+      "severity": "high",
+      "title": "Path traversal pattern detected"
+    }
+  ],
+  "kind": "log_hunt",
+  "skipped_lines": 0,
+  "source": "samples\\access.log",
+  "summary": {
+    "blocklist_ip_count": 3,
+    "finding_count": 3
+  }
+}

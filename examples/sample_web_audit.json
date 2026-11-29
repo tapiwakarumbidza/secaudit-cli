@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "headers": {},
+    "http_status": null,
+    "request_note": "Skipped because TLS certificate validation failed",
+    "tls": {
+      "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)",
+      "valid": false
+    }
+  },
+  "findings": [
+    {
+      "category": "tls",
+      "description": "The certificate chain or hostname could not be validated.",
+      "evidence": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)",
+      "severity": "high",
+      "title": "TLS certificate validation failed"
+    }
+  ],
+  "kind": "web_audit",
+  "summary": {
+    "finding_count": 1
+  },
+  "target": "https://example.com"
+}
